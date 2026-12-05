@@ -1,5 +1,26 @@
 # Changelog
 
+## v1.0.4 - 2026-12-06
+
+### WebUI
+
+- Add the CJ7 banner to the top of the Dashboard, served locally from
+  `webroot/assets/banner.png`. The image is a normal WebUI asset and is included
+  in the module ZIP.
+
+## v1.0.3 - 2026-12-06
+
+### Game apps
+
+- Add a **Game Apps** tab to the WebUI with a manual, device-stored list of game
+  package names. Add and remove entries; nothing is guessed or installed.
+- Add an optional foreground guard (`GAME_AUTO_PROFILE=1`): when a listed game
+  comes to the foreground the module applies the **gaming** profile and restores
+  the previous profile when it leaves. If foreground detection is unavailable on
+  the device, the list still works as a record.
+- A reboot during an active game session restores the profile saved before the
+  game instead of leaving gaming applied permanently.
+
 ## v1.0.2 - 2026-12-05
 
 ### Community

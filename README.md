@@ -9,7 +9,7 @@ conservative reversible profile, and leaves anything it cannot prove safe
 untouched. It never disables, stops or masks vendor thermal protection.
 
 - **Module ID:** `cj7_kernel_performance`
-- **Version:** `v1.0.2` (`versionCode 10002`)
+- **Version:** `v1.0.4` (`versionCode 10004`)
 - **Author:** CJ7xGAMING
 - **License:** MIT
 - **YouTube:** [`@CJ7xGAM1NG`](https://www.youtube.com/@CJ7xGAM1NG?sub_confirmation=1) — opened once after each install/update unless `YOUTUBE_AUTO_OPEN=0`.
@@ -86,12 +86,17 @@ not modify boot images.
 
 ## WebUI
 
-13 real sections: **Dashboard, CPU, GPU, RAM, Kernel Info, Scheduler, I/O,
-Thermal, Profiles, Advanced, Logs, Restore Defaults, About**.
+14 real sections: **Dashboard, CPU, GPU, RAM, Kernel Info, Scheduler, I/O,
+Thermal, Profiles, Game Apps, Advanced, Logs, Restore Defaults, About**.
 
 Every visible control calls a real `bin/cj7` action. If an interface is absent,
 the UI labels it unavailable and disables the control; it does not display a
 fake value or a decorative switch.
+
+The Dashboard opens with the module banner (`webroot/assets/banner.png`). Replace
+that file with another image using the same filename, or update the path in
+`webroot/app.js`. It is served as a normal WebUI asset and does not require a
+rebuild of the engine.
 
 Transports, in order:
 
@@ -102,6 +107,25 @@ Transports, in order:
 
 The local server is on-demand and stops with `cj7 webui stop`. It is not
 started automatically at boot.
+
+### Game apps
+
+The **Game Apps** tab keeps a manual list of Android package names. Add the
+exact package name (for example `com.mojang.minecraftpe`) and press **Add game**;
+remove entries from the same list. Nothing is guessed or installed by the
+module.
+
+With `GAME_AUTO_PROFILE=1` (the default) the guard checks the current foreground
+activity on every daemon tick. When a listed package comes to the foreground it
+applies the **gaming** profile and remembers the profile that was active before.
+When the game leaves, that previous profile is restored. Switching profiles
+manually pauses the automatic switch until the listed game leaves the
+foreground. The list is stored in
+`/data/adb/cj7_kernel_performance/state/game_apps.list` and survives reboots and
+module updates.
+
+If the running Android build does not expose the foreground activity through
+`dumpsys`, no automatic switch happens; the list still works as a record.
 
 ### Manual controls and overrides
 
@@ -167,6 +191,7 @@ removing the module package does not silently erase your settings.
 | `MONITOR_INTERVAL` | `30` | Daemon polling interval (seconds) |
 | `UI_REFRESH_MS` | `2500` | WebUI polling interval |
 | `LOG_LEVEL` | `info` | `info` or `debug` |
+| `GAME_AUTO_PROFILE` | `1` | Apply **gaming** while a package in the Game Apps list is in the foreground |
 | `YOUTUBE_AUTO_OPEN` | `1` | Open the CJ7xGAM1NG channel once after install/update |
 
 Overrides such as `CPU_GOVERNOR_OVERRIDE`, `GPU_GOVERNOR_OVERRIDE`,
@@ -203,7 +228,7 @@ tuning profile at a time to avoid two engines fighting over the same floors.
 ## Build and test
 
 ```sh
-sh build.sh                 # -> dist/CJ7-KERNEL-PERFORMANCE-v1.0.2.zip
+sh build.sh                 # -> dist/CJ7-KERNEL-PERFORMANCE-v1.0.4.zip
 sh tests/run_tests.sh       # offline suite (276 checks)
 sh tests/live_webui_test.sh # real httpd + CGI over loopback (needs su)
 ```
