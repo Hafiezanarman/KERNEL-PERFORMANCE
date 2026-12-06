@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.6 - 2026-12-06
+
+### WebUI
+
+- Redesign the WebUI as a restrained system dashboard: solid surfaces, clear
+  typography, tabular telemetry values and a compact header/tab bar. Telemetry,
+  actions and unavailable-interface states are unchanged.
+
 ## v1.0.5 - 2026-12-06
 
 ### WebUI
