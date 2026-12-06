@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.5 - 2026-12-06
+
+### WebUI
+
+- Fix the KernelSU WebUI transport. `ksu.exec` now receives a global callback
+  name, which is the API KernelSU and WebUI X actually implement, instead of a
+  JavaScript function. The Dashboard no longer waits for the 30 s bridge
+  timeout, and managers that only expose the synchronous `exec(cmd)` overload
+  fall back to it automatically.
+- Replace the Dashboard banner with the updated CJ7 artwork. The asset is a real
+  PNG at `webroot/assets/banner.png` and is still served locally.
+
 ## v1.0.4 - 2026-12-06
 
 ### WebUI

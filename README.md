@@ -9,7 +9,7 @@ conservative reversible profile, and leaves anything it cannot prove safe
 untouched. It never disables, stops or masks vendor thermal protection.
 
 - **Module ID:** `cj7_kernel_performance`
-- **Version:** `v1.0.4` (`versionCode 10004`)
+- **Version:** `v1.0.5` (`versionCode 10005`)
 - **Author:** CJ7xGAMING
 - **License:** MIT
 - **YouTube:** [`@CJ7xGAM1NG`](https://www.youtube.com/@CJ7xGAM1NG?sub_confirmation=1) — opened once after each install/update unless `YOUTUBE_AUTO_OPEN=0`.
@@ -228,7 +228,7 @@ tuning profile at a time to avoid two engines fighting over the same floors.
 ## Build and test
 
 ```sh
-sh build.sh                 # -> dist/CJ7-KERNEL-PERFORMANCE-v1.0.4.zip
+sh build.sh                 # -> dist/CJ7-KERNEL-PERFORMANCE-v1.0.5.zip
 sh tests/run_tests.sh       # offline suite (276 checks)
 sh tests/live_webui_test.sh # real httpd + CGI over loopback (needs su)
 ```
